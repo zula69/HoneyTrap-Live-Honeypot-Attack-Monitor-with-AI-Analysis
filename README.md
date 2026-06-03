@@ -182,7 +182,7 @@ Installed all required Python packages and system tools on the Parrot OS analysi
 <img width="1920" height="1080" alt="installing python support for telegram bot" src="https://github.com/user-attachments/assets/1f47a2bd-7675-4f0f-b765-df3543beb0ea" />
 
 
-### Step 10 — Setting Up the Log HTTP Server
+### Step 11 — Setting Up the Log HTTP Server
 
 To feed Cowrie's live JSON log to the Python script on Parrot OS:
 
@@ -197,7 +197,7 @@ Started a lightweight HTTP server on the Honeypot VM to expose the log file
 
 
 
-### Step 11 — Verifying the HTTP Server Access Control
+### Step 12 — Verifying the HTTP Server Access Control
 Tested the HTTP server to confirm it is only accessible from the Parrot OS VM and blocked from all other hosts on the network.
 
 <img width="1920" height="1080" alt="test - starting the web server accessible only in parrot os" src="https://github.com/user-attachments/assets/1c1cf11d-ac70-4494-8bbe-8c1445016f98" />
@@ -205,7 +205,7 @@ Tested the HTTP server to confirm it is only accessible from the Parrot OS VM an
 <img width="1920" height="1080" alt="test - web server working on parrot os" src="https://github.com/user-attachments/assets/992470cf-e181-4907-a2d8-8981c7ac9c05" />
 
 
-### Step 12 - Creating the HTTP server as aservice in honeypot VM so I don't need to start it again after reboot.
+### Step 13 - Creating the HTTP server as aservice in honeypot VM so I don't need to start it again after reboot.
 <img width="1920" height="1080" alt="making cowrie http server start as a service 1" src="https://github.com/user-attachments/assets/64cc9cf1-30a1-4b22-8253-5663cfff66eb" />
 
 <img width="1920" height="1080" alt="2" src="https://github.com/user-attachments/assets/e6f24c7c-8344-4042-acef-de91b578936b" />
@@ -214,7 +214,7 @@ Tested the HTTP server to confirm it is only accessible from the Parrot OS VM an
 
 
 
-### Step 12 — Configuring `honeypotalert.py`
+### Step 14 — Configuring `honeypotalert.py`
 Configured the main alert script with:
 
 - **Groq API key** for AI-powered attack analysis
@@ -223,7 +223,7 @@ Configured the main alert script with:
 
 <img width="1920" height="1080" alt="creatinbg the honeypotaipy in parrot os" src="https://github.com/user-attachments/assets/ba8fb90a-6ba4-4b06-b822-971e1f1a241d" />
 
-### Step 13 — GeoIP Verification
+### Step 15 — GeoIP Verification
 GeoIP resolution does not work on private/local IP ranges (expected behavior). Verified the GeoIP functionality using public IP addresses — successfully resolved location data including country, city, and ISP.
 
 - GeoIP does not worked here because I used a local network (Isolated) in my lab
@@ -234,7 +234,7 @@ GeoIP resolution does not work on private/local IP ranges (expected behavior). V
 
 ---
 
-### Step 15 — Live Attack Demo
+### Step 16 — Live Attack Demo
 
 - Started SSH server on honeypot VM (port 22 open)
 <img width="1920" height="1080" alt="starting ssh server new" src="https://github.com/user-attachments/assets/52c7f9d7-02fe-490d-af0b-16580deef225" />
@@ -281,6 +281,32 @@ It contains
 ---
 > Recommended actions
 ---
+
+
+### Telegram alerts SS
+
+<img width="591" height="1280" alt="telegram 1" src="https://github.com/user-attachments/assets/07f18b1f-e30e-41e1-b009-b73734f49287" />
+
+<img width="591" height="1280" alt="tel 2" src="https://github.com/user-attachments/assets/659c61a5-9737-4d14-8c53-f533cf35985f" />
+
+<img width="591" height="1280" alt="tel 3" src="https://github.com/user-attachments/assets/fde8d20e-d386-4364-80ed-30b7ef76e7c2" />
+
+<img width="591" height="1280" alt="tel 4" src="https://github.com/user-attachments/assets/d1992dce-2349-413f-8c3f-543e646c0819" />
+
+<img width="591" height="1280" alt="tel 5" src="https://github.com/user-attachments/assets/4bc005bd-159a-42d3-bc66-4e213a83c4bd" />
+
+
+### ⚡ Challenges Faced & Mitigations
+ 
+| # | Challenge | Mitigation |
+|---|-----------|------------|
+| 1 | **iptables rules resetting after reboot** — Port redirection from 22 → 22222 was lost every time the VM restarted | Saved rules permanently to auto-apply on boot |
+| 2 | **Cowrie not binding to port 22222** — Initial config errors caused Cowrie to fail silently on startup | Carefully reviewed `cowrie.cfg`, confirmed the correct listener port, and used `systemctl status cowrie` + log output to diagnose |
+| 3 | **HTTP log server accessible to all VMs** — The Cowrie JSON log feed was reachable by any machine on the network, which is a security risk in a real setup | Restricted access using an `iptables` rule that whitelists only the Parrot OS VM IP, dropping all other connections to that port |
+| 4 | **Cowrie virtual environment activation issues** — The Cowrie service failed when run outside its Python venv, causing import errors | Configured the `systemd` service file to explicitly use the venv Python binary path |
+| 5 | **Telegram bot not receiving messages** — Bot alerts were silently failing due to a wrong Chat ID format | Verified the correct Chat ID using the Telegram `getUpdates` API endpoint and corrected it in `honeypotalert.py` |
+
+
 
 
 ## ⚠️ Disclaimer
