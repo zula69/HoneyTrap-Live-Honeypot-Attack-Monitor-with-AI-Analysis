@@ -257,17 +257,30 @@ GeoIP resolution does not work on private/local IP ranges (expected behavior). V
 Telegram alerts are send after the attacker exited from the fake cowrie SSH server by analysing the cowrie log (with AI analysis)
 
 It contains
+
+---
 > Date and time of the attack
+---
 > attacker IP
+---
 > Session ID with starting and ending time
+---
 > Total commands run by the attacker
+---
 > Attack summary ( With groq AI analysis)
+---
 > Attacker objective
+---
 > Threat level
+---
 > Commands executed
+---
 > Attacker profile
+---
 > GeopIP location ( if the attacker is in external network)
+---
 > Recommended actions
+---
 
 
 ## ⚠️ Disclaimer
