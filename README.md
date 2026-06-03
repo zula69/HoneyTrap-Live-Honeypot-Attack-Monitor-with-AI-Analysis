@@ -161,16 +161,8 @@ GeoIP resolution does not work on private/local IP ranges (expected behavior). V
 
 ---
 
-## 📁 Project Structure
 
-```
-honeytrap/
-├── honeypotalert.py       # Main monitoring & alert script
-├── requirements.txt       # Python dependencies
-└── README.md
-```
 
----
 
 ## ⚠️ Disclaimer
 
